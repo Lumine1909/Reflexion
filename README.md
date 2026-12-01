@@ -7,7 +7,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    implementation("io.github.lumine1909:reflexion:0.7.0")
+    implementation("io.github.lumine1909:reflexion:0.7.1")
 }
 ```
 
