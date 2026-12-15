@@ -21,28 +21,17 @@ import static io.github.lumine1909.reflexion.internal.UnsafeUtil.UNSAFE;
  * @param <T> the field type
  */
 @SuppressWarnings({"DataFlowIssue", "deprecation", "removal", "unchecked"})
-public final class Field<T> {
+public record Field<T>(java.lang.reflect.Field javaField, boolean isStatic, Object staticBase, long offset, Type type) {
 
-    private final java.lang.reflect.Field javaField;
-    private final boolean isStatic;
-    private final Object staticBase;
-    private final long offset;
-    private final Type type;
-
-    Field(java.lang.reflect.Field javaField) {
-        this.javaField = javaField;
-        this.isStatic = Modifier.isStatic(javaField.getModifiers());
-        this.staticBase = isStatic ? UnsafeUtil.staticFieldBase(javaField) : null;
-        this.offset = isStatic ? UnsafeUtil.staticFieldOffset(javaField) : UnsafeUtil.objectFieldOffset(javaField);
-        this.type = getType(javaField);
+    static <T> Field<T> create(java.lang.reflect.Field javaField) {
+        boolean isStatic = Modifier.isStatic(javaField.getModifiers());
+        Object staticBase = isStatic ? UnsafeUtil.staticFieldBase(javaField) : null;
+        long offset = isStatic ? UnsafeUtil.staticFieldOffset(javaField) : UnsafeUtil.objectFieldOffset(javaField);
+        return new Field<>(javaField, isStatic, staticBase, offset, getType(javaField));
     }
 
-    Field(Class<?> clazz, String name) {
-        this.javaField = null;
-        this.isStatic = false;
-        this.staticBase = clazz;
-        this.offset = UnsafeUtil.fieldOffset(clazz, name);
-        this.type = Type.NULL;
+    static <T> Field<T> create(Class<?> clazz, String name) {
+        return new Field<>(null, false, clazz, UnsafeUtil.fieldOffset(clazz, name), Type.NULL);
     }
 
     private static Type getType(java.lang.reflect.Field javaField) {
@@ -106,24 +95,6 @@ public final class Field<T> {
     public static <T> Field<T> of(String className, String name, int flag) {
         io.github.lumine1909.reflexion.Class<?> clazz = io.github.lumine1909.reflexion.Class.forName(className, flag);
         return clazz == null ? null : clazz.getField(name, flag);
-    }
-
-    /**
-     * Returns wrapped Java {@link java.lang.reflect.Field} object.
-     *
-     * @return wrapped Java field, nullable
-     */
-    public java.lang.reflect.Field javaField() {
-        return javaField;
-    }
-
-    /**
-     * Returns whether this field is static.
-     *
-     * @return {@code true} if the field is static
-     */
-    public boolean isStatic() {
-        return isStatic;
     }
 
     /**

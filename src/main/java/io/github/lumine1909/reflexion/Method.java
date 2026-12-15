@@ -23,23 +23,13 @@ import java.util.function.Supplier;
  *
  * @param <T> the method return type
  */
-public final class Method<T> {
+public record Method<T>(java.lang.reflect.Method javaMethod, int paramCount, int flag, MethodHandle handle, Supplier<MethodHandle> invoker) {
 
     public static final int STATIC = 1;
     public static final int NO_INSTANCE = 2;
 
-    private final java.lang.reflect.Method javaMethod;
-    private final int paramCount;
-    private final int flag;
-    private final MethodHandle handle;
-    private final Supplier<MethodHandle> invoker;
-
-    Method(java.lang.reflect.Method javaMethod, int paramCount, int flag, MethodHandle handle) {
-        this.javaMethod = javaMethod;
-        this.paramCount = paramCount;
-        this.flag = flag;
-        this.handle = handle;
-        this.invoker = MethodUtil.inline(convert(handle, paramCount, (flag & NO_INSTANCE) == NO_INSTANCE));
+    static <T> Method<T> create(java.lang.reflect.Method javaMethod, int paramCount, int flag, MethodHandle handle) {
+        return new Method<>(javaMethod, paramCount, flag, handle, MethodUtil.inline(convert(handle, paramCount, (flag & NO_INSTANCE) == NO_INSTANCE)));
     }
 
     /**
@@ -176,33 +166,6 @@ public final class Method<T> {
         } catch (Throwable t) {
             throw new OperationException(t);
         }
-    }
-
-    /**
-     * Returns wrapped Java {@link java.lang.reflect.Method} object.
-     *
-     * @return wrapped Java method, nullable
-     */
-    public java.lang.reflect.Method javaMethod() {
-        return javaMethod;
-    }
-
-    /**
-     * Returns wrapped Java {@link MethodHandle} object.
-     *
-     * @return wrapped method handle
-     */
-    public MethodHandle handle() {
-        return handle;
-    }
-
-    /**
-     * Returns number of parameters declared by this method.
-     *
-     * @return method parameter count
-     */
-    public int paramCount() {
-        return paramCount;
     }
 
     /**

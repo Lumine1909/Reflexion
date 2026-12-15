@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "io.github.lumine1909"
-version = "0.7.1"
+version = "0.7.1-java17"
 
 repositories {
     mavenCentral()
@@ -71,6 +71,6 @@ mavenPublishing {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }

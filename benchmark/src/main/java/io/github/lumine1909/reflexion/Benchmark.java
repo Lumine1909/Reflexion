@@ -18,37 +18,22 @@ import static io.github.lumine1909.reflexion.internal.UnsafeUtil.IMPL_LOOKUP;
 
 public class Benchmark {
 
-    static class A {
-        private String value = "42";
-
-        public String call(int arg) {
-            value = "42";
-            return value;
-        }
-    }
-
     private static final A OBJECT = new A();
-
-    private static Method reflect$call;
     private static final Method final$reflect$call;
-
-    private static Field reflect$value;
     private static final Field final$reflect$value;
-
-    private static MethodHandle mh$call;
     private static final MethodHandle final$mh$call;
-
-    private static VarHandle vh$value;
     private static final VarHandle final$vh$value;
-
-    private static io.github.lumine1909.reflexion.Field<String> custom$value =
-        io.github.lumine1909.reflexion.Field.of(A.class, "value");
     private static final io.github.lumine1909.reflexion.Field<String> final$custom$value =
         io.github.lumine1909.reflexion.Field.of(A.class, "value");
-
-    private static io.github.lumine1909.reflexion.Method<String> custom$call =
-        io.github.lumine1909.reflexion.Method.of(A.class, "call", String.class, int.class);
     private static final io.github.lumine1909.reflexion.Method<String> final$custom$call =
+        io.github.lumine1909.reflexion.Method.of(A.class, "call", String.class, int.class);
+    private static Method reflect$call;
+    private static Field reflect$value;
+    private static MethodHandle mh$call;
+    private static VarHandle vh$value;
+    private static io.github.lumine1909.reflexion.Field<String> custom$value =
+        io.github.lumine1909.reflexion.Field.of(A.class, "value");
+    private static io.github.lumine1909.reflexion.Method<String> custom$call =
         io.github.lumine1909.reflexion.Method.of(A.class, "call", String.class, int.class);
 
     static {
@@ -92,14 +77,14 @@ public class Benchmark {
         new Runner(options).run();
     }
 
-    // ---------------------------------------------------------------------
-    // Direct
-    // ---------------------------------------------------------------------
-
     @org.openjdk.jmh.annotations.Benchmark
     public String directAccess() {
         return OBJECT.value;
     }
+
+    // ---------------------------------------------------------------------
+    // Direct
+    // ---------------------------------------------------------------------
 
     @org.openjdk.jmh.annotations.Benchmark
     public void directMutate() {
@@ -111,14 +96,14 @@ public class Benchmark {
         return OBJECT.call(42);
     }
 
-    // ---------------------------------------------------------------------
-    // Reflexion lib
-    // ---------------------------------------------------------------------
-
     @org.openjdk.jmh.annotations.Benchmark
     public String customAccess() {
         return custom$value.get(OBJECT);
     }
+
+    // ---------------------------------------------------------------------
+    // Reflexion lib
+    // ---------------------------------------------------------------------
 
     @org.openjdk.jmh.annotations.Benchmark
     public String customAccessFast() {
@@ -165,14 +150,14 @@ public class Benchmark {
         return final$custom$call.invoke(OBJECT, 42);
     }
 
-    // ---------------------------------------------------------------------
-    // VarHandle / MethodHandle
-    // ---------------------------------------------------------------------
-
     @org.openjdk.jmh.annotations.Benchmark
     public String vhAccess() {
         return (String) vh$value.get(OBJECT);
     }
+
+    // ---------------------------------------------------------------------
+    // VarHandle / MethodHandle
+    // ---------------------------------------------------------------------
 
     @org.openjdk.jmh.annotations.Benchmark
     public String vhAccessSF() {
@@ -199,14 +184,14 @@ public class Benchmark {
         return (String) final$mh$call.invokeExact(OBJECT, 42);
     }
 
-    // ---------------------------------------------------------------------
-    // Java reflection
-    // ---------------------------------------------------------------------
-
     @org.openjdk.jmh.annotations.Benchmark
     public String reflectAccess() throws ReflectiveOperationException {
         return (String) reflect$value.get(OBJECT);
     }
+
+    // ---------------------------------------------------------------------
+    // Java reflection
+    // ---------------------------------------------------------------------
 
     @org.openjdk.jmh.annotations.Benchmark
     public String reflectAccessSF() throws ReflectiveOperationException {
@@ -231,5 +216,15 @@ public class Benchmark {
     @org.openjdk.jmh.annotations.Benchmark
     public String reflectCallSF() throws ReflectiveOperationException {
         return (String) final$reflect$call.invoke(OBJECT, 42);
+    }
+
+    static class A {
+
+        private String value = "42";
+
+        public String call(int arg) {
+            value = "42";
+            return value;
+        }
     }
 }

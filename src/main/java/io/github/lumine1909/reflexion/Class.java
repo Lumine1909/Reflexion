@@ -124,12 +124,12 @@ public final class Class<T> {
         try {
             UnsafeUtil.clearReflectionFilter();
             java.lang.reflect.Field field = javaClass.getDeclaredField(name);
-            return new Field<>(field);
+            return Field.create(field);
         } catch (Throwable ignored) {
         }
         try {
             // Internal fields, this should never happen
-            return new Field<>(javaClass, name);
+            return Field.create(javaClass, name);
         } catch (Throwable ignored) {
         }
 
@@ -203,7 +203,7 @@ public final class Class<T> {
                 MethodHandle handle = IMPL_LOOKUP
                     .findSpecial(javaClass, name, MethodType.methodType(returnType, paramTypes), javaClass)
                     .asType(MethodType.genericMethodType(paramTypes.length + 1));
-                return new Method<>(null, paramTypes.length, 0, handle);
+                return Method.create(null, paramTypes.length, 0, handle);
             } catch (Throwable ignored) {
             }
         }
@@ -213,21 +213,21 @@ public final class Class<T> {
             if (!returnType.isAssignableFrom(method.getReturnType())) {
                 throw new OperationException(null);
             }
-            return new Method<>(method, paramTypes.length, Modifier.isStatic(method.getModifiers()) ? 3 : 0, handle);
+            return Method.create(method, paramTypes.length, Modifier.isStatic(method.getModifiers()) ? 3 : 0, handle);
         } catch (Throwable ignored) {
         }
         try {
             MethodHandle handle = IMPL_LOOKUP
                 .findVirtual(javaClass, name, MethodType.methodType(returnType, paramTypes))
                 .asType(MethodType.genericMethodType(paramTypes.length + 1));
-            return new Method<>(null, paramTypes.length, 0, handle);
+            return Method.create(null, paramTypes.length, 0, handle);
         } catch (Throwable ignored) {
         }
         try {
             MethodHandle handle = IMPL_LOOKUP
                 .findStatic(javaClass, name, MethodType.methodType(returnType, paramTypes))
                 .asType(MethodType.genericMethodType(paramTypes.length));
-            return new Method<>(null, paramTypes.length, 3, handle);
+            return Method.create(null, paramTypes.length, 3, handle);
         } catch (Throwable ignored) {
         }
         if (name.equals("<init>")) {
@@ -235,7 +235,7 @@ public final class Class<T> {
                 MethodHandle handle = IMPL_LOOKUP
                     .findConstructor(javaClass, MethodType.methodType(void.class, paramTypes))
                     .asType(MethodType.genericMethodType(paramTypes.length));
-                return new Method<>(null, paramTypes.length, 2, handle);
+                return Method.create(null, paramTypes.length, 2, handle);
             } catch (Throwable ignored) {
             }
         }
