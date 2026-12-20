@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "io.github.lumine1909"
-version = "0.7.1"
+version = "0.7.1-inno"
 
 repositories {
     mavenCentral()
