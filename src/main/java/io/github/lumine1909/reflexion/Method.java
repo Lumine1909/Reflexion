@@ -4,7 +4,25 @@ import io.github.lumine1909.reflexion.exception.OperationException;
 
 import java.lang.invoke.MethodHandle;
 
+/**
+ * A high-performance wrapper around {@link java.lang.reflect.Method} or {@link java.lang.reflect.Constructor} backed by {@link MethodHandle}.
+ *
+ * <p>This abstraction provides:
+ * <ul>
+ *   <li>Fast invocation via inlined {@link MethodHandle#invokeExact}</li>
+ *   <li>Fallback to uninlined {@link MethodHandle#invokeExact}</li>
+ *   <li>Automatic handling of static, virtual, special methods and constructor</li>
+ *   <li>Varargs spreading for high-arity methods</li>
+ * </ul>
+ *
+ * <p>All reflective failures are wrapped in {@link OperationException}.</p>
+ *
+ * @param <T> the method return type
+ */
 public interface Method<T> {
+
+    int STATIC = 1;
+    int NO_INSTANCE = 2;
 
     /**
      * Looks up a method by name, return type, and parameter types

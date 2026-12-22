@@ -7,25 +7,10 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.util.function.Supplier;
 
-/**
- * A high-performance wrapper around {@link java.lang.reflect.Method} or {@link java.lang.reflect.Constructor} backed by {@link MethodHandle}.
- *
- * <p>This abstraction provides:
- * <ul>
- *   <li>Fast invocation via inlined {@link MethodHandle#invokeExact}</li>
- *   <li>Fallback to uninlined {@link MethodHandle#invokeExact}</li>
- *   <li>Automatic handling of static, virtual, special methods and constructor</li>
- *   <li>Varargs spreading for high-arity methods</li>
- * </ul>
- *
- * <p>All reflective failures are wrapped in {@link OperationException}.</p>
- *
- * @param <T> the method return type
- */
-public final class Invoker<T> {
+import static io.github.lumine1909.reflexion.Method.NO_INSTANCE;
+import static io.github.lumine1909.reflexion.Method.STATIC;
 
-    public static final int STATIC = 1;
-    public static final int NO_INSTANCE = 2;
+public final class Invoker<T> {
 
     private final java.lang.reflect.Method javaMethod;
     private final int paramCount;
@@ -51,19 +36,8 @@ public final class Invoker<T> {
         return handle;
     }
 
-    /**
-     * Invokes the underlying method.
-     *
-     * <p>For instance methods, {@code instance} must be non-null.
-     * For static methods, {@code instance} is ignored and may be {@code null}.</p>
-     *
-     * @param instance target instance, or {@code null} for static methods
-     * @param args     method arguments
-     * @return invocation result
-     * @throws OperationException if invocation fails
-     */
     @SuppressWarnings("unchecked")
-    public T invoke(Object instance, Object... args) {
+    T invoke(Object instance, Object... args) {
         try {
             return (T) invoker.get().invokeExact(instance, args);
         } catch (Throwable t) {
@@ -72,7 +46,7 @@ public final class Invoker<T> {
     }
 
     @SuppressWarnings("unchecked")
-    public T invoke(Object instance) {
+    T invoke(Object instance) {
         try {
             return (T) invoker.get().invokeExact(instance);
         } catch (Throwable t) {
@@ -81,7 +55,7 @@ public final class Invoker<T> {
     }
 
     @SuppressWarnings("unchecked")
-    public T invoke(Object instance, Object arg0) {
+    T invoke(Object instance, Object arg0) {
         try {
             return (T) invoker.get().invokeExact(instance, arg0);
         } catch (Throwable t) {
@@ -90,7 +64,7 @@ public final class Invoker<T> {
     }
 
     @SuppressWarnings("unchecked")
-    public T invoke(Object instance, Object arg0, Object arg1) {
+    T invoke(Object instance, Object arg0, Object arg1) {
         try {
             return (T) invoker.get().invokeExact(instance, arg0, arg1);
         } catch (Throwable t) {
@@ -99,7 +73,7 @@ public final class Invoker<T> {
     }
 
     @SuppressWarnings("unchecked")
-    public T invoke(Object instance, Object arg0, Object arg1, Object arg2) {
+    T invoke(Object instance, Object arg0, Object arg1, Object arg2) {
         try {
             return (T) invoker.get().invokeExact(instance, arg0, arg1, arg2);
         } catch (Throwable t) {
@@ -108,7 +82,7 @@ public final class Invoker<T> {
     }
 
     @SuppressWarnings("unchecked")
-    public T invoke(Object instance, Object arg0, Object arg1, Object arg2, Object arg3) {
+    T invoke(Object instance, Object arg0, Object arg1, Object arg2, Object arg3) {
         try {
             return (T) invoker.get().invokeExact(instance, arg0, arg1, arg2, arg3);
         } catch (Throwable t) {
@@ -116,39 +90,19 @@ public final class Invoker<T> {
         }
     }
 
-    /**
-     * Returns wrapped Java {@link java.lang.reflect.Method} object.
-     *
-     * @return wrapped Java method, nullable
-     */
-    public java.lang.reflect.Method javaMethod() {
+    java.lang.reflect.Method javaMethod() {
         return javaMethod;
     }
 
-    /**
-     * Returns wrapped Java {@link MethodHandle} object.
-     *
-     * @return wrapped method handle
-     */
-    public MethodHandle handle() {
+    MethodHandle handle() {
         return handle;
     }
 
-    /**
-     * Returns number of parameters declared by this method.
-     *
-     * @return method parameter count
-     */
-    public int paramCount() {
+    int paramCount() {
         return paramCount;
     }
 
-    /**
-     * Returns whether this method is static.
-     *
-     * @return {@code true} if this method is static
-     */
-    public boolean isStatic() {
+    boolean isStatic() {
         return (flag & STATIC) == STATIC;
     }
 }
