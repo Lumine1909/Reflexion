@@ -1,6 +1,6 @@
 package io.github.lumine1909.reflexion;
 
-public class A {
+class A {
 
     private static final int i = 42;
     private final byte b = 42;
@@ -29,7 +29,7 @@ public class A {
         return 42;
     }
 
-    public void test5(int arg0, int arg1, int arg2, int arg3, Object arg4) {
+    void test5(int arg0, int arg1, int arg2, int arg3, Object arg4) {
     }
 
     private String getStr() {

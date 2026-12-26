@@ -4,10 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class MethodTest {
+class MethodTest {
 
     @Test
-    public void testVirtual() {
+    void testVirtual() {
         A a = new A();
         Class<?> class$A = Class.of(A.class);
 
@@ -36,7 +36,7 @@ public class MethodTest {
     }
 
     @Test
-    public void testSpecialAndConstructor() {
+    void testSpecialAndConstructor() {
         Method<A> method$A$new = Method.of(A.class, "<init>", A.class, int.class, String.class);
         A a = method$A$new.invoke(null, 1, "1");
         Method<?> method$B$new = Method.of("io.github.lumine1909.reflexion.A$B", "<init>", void.class);
@@ -49,7 +49,7 @@ public class MethodTest {
     }
 
     @Test
-    public void testNull() {
+    void testNull() {
         Method<Integer> null1 = Method.of("test.class", "null", 1, int.class);
         Method<String> null2 = Method.of(A.class, "null", 1, String.class);
         assertNull(null1);

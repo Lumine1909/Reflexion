@@ -11,10 +11,10 @@ import static io.github.lumine1909.reflexion.internal.UnsafeUtil.INTERNAL_UNSAFE
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class HackingTest {
+class HackingTest {
 
     @Test
-    public void testHackRecord() {
+    void testHackRecord() {
         Field<String> field$str = Field.of(A.R.class, "str");
         A.R r = new A.R("test");
         assertEquals("test", r.str());
@@ -23,7 +23,7 @@ public class HackingTest {
     }
 
     @Test
-    public void testHackString() {
+    void testHackString() {
         String str = "testString";
         Field<byte[]> field$value = Field.of(String.class, "value");
         assertEquals("testString", str);
@@ -32,7 +32,7 @@ public class HackingTest {
     }
 
     @Test
-    public void testHackHidden() {
+    void testHackHidden() {
         int i = 42;
         IntSupplier supplier = () -> i;
         assertEquals(42, supplier.getAsInt());
@@ -43,7 +43,7 @@ public class HackingTest {
 
     @SuppressWarnings("removal")
     @Test
-    public void testHackInternalFields() {
+    void testHackInternalFields() {
         Field<?> field$fieldFilterMap = Field.of("jdk.internal.reflect.Reflection", "fieldFilterMap");
         assertNotNull(field$fieldFilterMap.getObject(A.class));
 
@@ -52,7 +52,7 @@ public class HackingTest {
     }
 
     @Test
-    public void testInternalUnsafe() {
+    void testInternalUnsafe() {
         Class<?> class$InternalUnsafe = Class.forName("jdk.internal.misc.Unsafe");
         Method<Object> method$staticFieldBase = Method.of(class$InternalUnsafe.javaClass(), "staticFieldBase", Object.class, java.lang.reflect.Field.class);
         Object base = method$staticFieldBase.invoke(INTERNAL_UNSAFE, Field.of(A.class, "i").javaField());
@@ -61,7 +61,7 @@ public class HackingTest {
 
     @SuppressWarnings("rawtypes")
     @Test
-    public void testFilteredField() {
+    void testFilteredField() {
         UnsafeUtil.clearReflectionFilter();
         Class<?> class$Reflection = Class.forName("jdk.internal.reflect.Reflection");
         Field<Map> f = class$Reflection.getField("fieldFilterMap");

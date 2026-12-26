@@ -9,11 +9,11 @@ import java.lang.reflect.Field;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class UnsafeTest {
+class UnsafeTest {
 
     @SuppressWarnings({"DataFlowIssue", "deprecation", "removal"})
     @Test
-    public void testMissingUnsafe() throws Throwable {
+    void testMissingUnsafe() throws Throwable {
         Unsafe unsafe = UnsafeUtil.UNSAFE;
 
         Field f = UnsafeUtil.class.getDeclaredField("UNSAFE");

@@ -5,10 +5,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class FieldTest {
+class FieldTest {
 
     @Test
-    public void testField() {
+    void testField() {
         A a = new A();
         Field<Byte> fb = Field.of("io.github.lumine1909.reflexion.A", "b");
         Field<Integer> fi = Field.of(A.class, "i");
@@ -32,7 +32,7 @@ public class FieldTest {
     }
 
     @Test
-    public void testNull() {
+    void testNull() {
         Field<Byte> null1 = Field.of("io.github.lumine1909.reflexion.B", "b", 1);
         Field<Byte> null2 = Field.of("io.github.lumine1909.reflexion.A", "c", 1);
         assertNull(null1);

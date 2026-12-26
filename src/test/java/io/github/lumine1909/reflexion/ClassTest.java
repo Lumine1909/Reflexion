@@ -4,10 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ClassTest {
+class ClassTest {
 
     @Test
-    public void testNew() {
+    void testNew() {
         Class<?> class$A = Class.forName("io.github.lumine1909.reflexion.A", 1);
         assertNotNull(class$A);
         A a = (A) class$A.newInstance();
