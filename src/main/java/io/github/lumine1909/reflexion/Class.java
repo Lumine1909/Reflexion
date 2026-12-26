@@ -2,6 +2,7 @@ package io.github.lumine1909.reflexion;
 
 import io.github.lumine1909.reflexion.exception.NotFoundException;
 import io.github.lumine1909.reflexion.exception.OperationException;
+import io.github.lumine1909.reflexion.internal.MethodUtil;
 import io.github.lumine1909.reflexion.internal.UnsafeUtil;
 
 import java.lang.invoke.MethodHandle;
@@ -203,7 +204,7 @@ public final class Class<T> {
                 MethodHandle handle = IMPL_LOOKUP
                     .findSpecial(javaClass, name, MethodType.methodType(returnType, paramTypes), javaClass)
                     .asType(MethodType.genericMethodType(paramTypes.length + 1));
-                return new Method<>(null, paramTypes.length, 0, handle);
+                return (Method<S>) MethodUtil.make(new Invoker<>(null, paramTypes.length, 0, handle));
             } catch (Throwable ignored) {
             }
         }
@@ -213,21 +214,21 @@ public final class Class<T> {
             if (!returnType.isAssignableFrom(method.getReturnType())) {
                 throw new OperationException(null);
             }
-            return new Method<>(method, paramTypes.length, Modifier.isStatic(method.getModifiers()) ? 3 : 0, handle);
+            return (Method<S>) MethodUtil.make(new Invoker<>(method, paramTypes.length, Modifier.isStatic(method.getModifiers()) ? 3 : 0, handle));
         } catch (Throwable ignored) {
         }
         try {
             MethodHandle handle = IMPL_LOOKUP
                 .findVirtual(javaClass, name, MethodType.methodType(returnType, paramTypes))
                 .asType(MethodType.genericMethodType(paramTypes.length + 1));
-            return new Method<>(null, paramTypes.length, 0, handle);
+            return (Method<S>) MethodUtil.make(new Invoker<>(null, paramTypes.length, 0, handle));
         } catch (Throwable ignored) {
         }
         try {
             MethodHandle handle = IMPL_LOOKUP
                 .findStatic(javaClass, name, MethodType.methodType(returnType, paramTypes))
                 .asType(MethodType.genericMethodType(paramTypes.length));
-            return new Method<>(null, paramTypes.length, 3, handle);
+            return (Method<S>) MethodUtil.make(new Invoker<>(null, paramTypes.length, 3, handle));
         } catch (Throwable ignored) {
         }
         if (name.equals("<init>")) {
@@ -235,7 +236,7 @@ public final class Class<T> {
                 MethodHandle handle = IMPL_LOOKUP
                     .findConstructor(javaClass, MethodType.methodType(void.class, paramTypes))
                     .asType(MethodType.genericMethodType(paramTypes.length));
-                return new Method<>(null, paramTypes.length, 2, handle);
+                return (Method<S>) MethodUtil.make(new Invoker<>(null, paramTypes.length, 2, handle));
             } catch (Throwable ignored) {
             }
         }
